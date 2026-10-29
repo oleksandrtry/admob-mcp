@@ -117,6 +117,20 @@ const DERIVED: Record<string, { num: string; den: string; scale: number }> = {
   AVERAGE_CPI: { num: "ESTIMATED_COST", den: "INSTALLS", scale: 1 },
 };
 
+/**
+ * Appends the components of any requested ratio metric (e.g. MATCHED_REQUESTS
+ * and AD_REQUESTS for MATCH_RATE) so totals can always be recomputed.
+ */
+export function withComponentMetrics(metrics: string[], available: readonly string[]): string[] {
+  const out = [...metrics];
+  for (const m of metrics) {
+    const d = DERIVED[m];
+    if (!d) continue;
+    for (const c of [d.num, d.den]) if (available.includes(c) && !out.includes(c)) out.push(c);
+  }
+  return out;
+}
+
 export function isAdditive(metric: string): boolean {
   const kind = METRIC_INFO[metric]?.kind;
   return (kind === "count" || kind === "money") && !(metric in DERIVED);

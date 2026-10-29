@@ -1,11 +1,13 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { NETWORK_METRICS } from "../src/admob/catalog.js";
 import {
   buildReportSpec,
   filterRows,
   parseReport,
   sortRows,
   totalsFor,
+  withComponentMetrics,
 } from "../src/admob/reports.js";
 import type { RawReportResponse } from "../src/admob/types.js";
 import { row } from "./helpers.js";
@@ -172,5 +174,21 @@ describe("sortRows / filterRows", () => {
     expect(filterRows(labelled, { APP: ["Beta"] })).toHaveLength(1);
     expect(filterRows(labelled, { APP: ["ca~1", "ca~2"] })).toHaveLength(2);
     expect(filterRows(labelled, undefined)).toHaveLength(2);
+  });
+});
+
+describe("withComponentMetrics", () => {
+  it("adds ratio components that exist in the report type", () => {
+    expect(withComponentMetrics(["ESTIMATED_EARNINGS", "MATCH_RATE"], NETWORK_METRICS)).toEqual([
+      "ESTIMATED_EARNINGS",
+      "MATCH_RATE",
+      "MATCHED_REQUESTS",
+      "AD_REQUESTS",
+    ]);
+    expect(withComponentMetrics(["IMPRESSIONS", "CLICKS"], NETWORK_METRICS)).toEqual([
+      "IMPRESSIONS",
+      "CLICKS",
+    ]);
+    expect(withComponentMetrics(["AD_LOAD_LATENCY"], NETWORK_METRICS)).toEqual(["AD_LOAD_LATENCY"]);
   });
 });

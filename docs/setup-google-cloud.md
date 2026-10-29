@@ -2,6 +2,8 @@
 
 The AdMob API only accepts OAuth 2.0 user credentials; service accounts are not supported. You create your own OAuth client in a Google Cloud project you control. This is a one-time setup and takes about 10 minutes.
 
+> **Prefer a guided version?** From a clone of this repo, run `./scripts/setup-google-cloud.sh`. It opens each page, tells you what to click, signs you in, runs `doctor` and can add the server to Claude Code.
+
 Your data never passes through a third party: admob-mcp talks only to `oauth2.googleapis.com` and `admob.googleapis.com`, and your refresh token stays on your machine.
 
 ## 1. Create (or pick) a Google Cloud project

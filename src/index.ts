@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+import { realpathSync } from "node:fs";
+import { sep } from "node:path";
 import { parseArgs } from "node:util";
 import { serveStdio } from "@modelcontextprotocol/server/stdio";
 import { AdMobClient } from "./admob/client.js";
@@ -99,6 +101,13 @@ async function auth(argv: string[]): Promise<void> {
   out("Next: run `npx admob-mcp doctor` to verify access.");
 }
 
+/** How MCP clients should launch this server: via npx when installed from npm, else this file. */
+function launchCommand(): string {
+  const entry = process.argv[1] ? realpathSync(process.argv[1]) : "";
+  if (!entry || entry.includes(`${sep}_npx${sep}`)) return "npx -y admob-mcp";
+  return `node ${/\s/.test(entry) ? `"${entry}"` : entry}`;
+}
+
 async function doctor(): Promise<void> {
   const { env, file } = paths();
   let failed = false;
@@ -155,7 +164,7 @@ async function doctor(): Promise<void> {
   }
   out("All good. Add the server to Claude Code with:");
   out("");
-  out("  claude mcp add admob --scope user -- npx -y admob-mcp");
+  out(`  claude mcp add admob --scope user -- ${launchCommand()}`);
 }
 
 async function logout(): Promise<void> {

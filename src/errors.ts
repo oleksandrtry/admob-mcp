@@ -45,8 +45,23 @@ export function apiError(status: number, bodyText: string): AdMobError {
   const reasons = (body?.error?.details ?? []).map((d) => d.reason ?? "");
   const text = `AdMob API error ${status}${body?.error?.status ? ` ${body.error.status}` : ""}: ${message}`;
 
-  if (status === 401) return new AdMobError(text, REAUTH_HINT, status);
+  if (status === 401) {
+    // Expired tokens fail at refresh time (authError); a 401 here usually means the
+    // token is valid but the Google user has no AdMob access.
+    return new AdMobError(
+      text,
+      "The signed-in Google account is probably not an AdMob user. Run `npx admob-mcp auth` and pick the Google account you use at https://apps.admob.com (it must have accepted the AdMob terms). If you did, re-running auth also fixes revoked tokens.",
+      status,
+    );
+  }
   if (status === 403) {
+    if (/Google ?Ads/i.test(message)) {
+      return new AdMobError(
+        text,
+        "Campaign reports need access to both the AdMob account and its linked Google Ads account. If you don't run AdMob campaigns (house ads / cross-promotion), you can ignore this.",
+        status,
+      );
+    }
     if (reasons.includes("SERVICE_DISABLED") || /has not been used|is disabled/i.test(message)) {
       return new AdMobError(
         text,

@@ -83,7 +83,7 @@ describe("AdMobClient", () => {
 
 describe("error mapping", () => {
   it("maps statuses to actionable hints", () => {
-    expect(apiError(401, "{}").hint).toMatch(/admob-mcp auth/);
+    expect(apiError(401, "{}").hint).toMatch(/apps.admob.com/);
     expect(
       apiError(
         403,
@@ -102,5 +102,14 @@ describe("error mapping", () => {
     const err = authError(new Error("invalid_grant: Token has been expired or revoked."));
     expect(err.status).toBe(401);
     expect(formatError(err)).toMatch(/How to fix: .*In production/s);
+  });
+});
+
+describe("campaign access errors", () => {
+  it("explains the linked Google Ads requirement", () => {
+    const body = JSON.stringify({
+      error: { message: "The querying user does not have access to the linked GoogleAds account." },
+    });
+    expect(apiError(403, body).hint).toMatch(/Google Ads account/);
   });
 });

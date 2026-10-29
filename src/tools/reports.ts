@@ -13,7 +13,7 @@ import {
 } from "../admob/catalog.js";
 import type { ReportKind } from "../admob/client.js";
 import { addDays, resolveDateRange } from "../admob/dates.js";
-import { type ReportRow, sortRows, totalsFor } from "../admob/reports.js";
+import { type ReportRow, sortRows, totalsFor, withComponentMetrics } from "../admob/reports.js";
 import {
   dimensionCell,
   dimensionHeader,
@@ -168,7 +168,8 @@ function registerReportTool(server: McpServer, service: AdMobService, cfg: Repor
         const request = {
           range,
           dimensions: args.dimensions,
-          metrics: args.metrics,
+          // Hidden component metrics make ratio totals exact; only requested metrics are shown.
+          metrics: withComponentMetrics(args.metrics, cfg.metrics),
           filters,
           sort: args.sort,
           currency:
@@ -227,11 +228,11 @@ function registerReportTool(server: McpServer, service: AdMobService, cfg: Repor
         const notes = [
           ...report.warnings.map((w) => `⚠️ ${w}`),
           freshnessNote(range, today, addDays(today, -1)),
-          args.metrics.some(
-            (m) =>
-              METRIC_INFO[m]?.kind === "ratio" || m === "IMPRESSION_RPM" || m === "OBSERVED_ECPM",
-          )
-            ? "Totals for ratio metrics are recomputed from their components when those were requested; otherwise shown as —."
+          rows.length > 1 && args.metrics.some((m) => totals[m] === null)
+            ? `No meaningful total for ${args.metrics
+                .filter((m) => totals[m] === null)
+                .map((m) => METRIC_INFO[m]?.label ?? m)
+                .join(", ")} (shown as —).`
             : undefined,
           csvPath ? `CSV with all ${rows.length} rows saved to ${csvPath}` : undefined,
         ].filter(Boolean);
