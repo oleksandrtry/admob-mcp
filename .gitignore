@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+*.log
+.DS_Store
+# Never commit OAuth secrets
+client_secret*.json
+credentials.json
+.env

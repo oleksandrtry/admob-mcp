@@ -1,0 +1,48 @@
+[
+  {
+    "header": {
+      "dateRange": {
+        "startDate": { "year": 2026, "month": 10, "day": 27 },
+        "endDate": { "year": 2026, "month": 10, "day": 28 }
+      },
+      "localizationSettings": { "currencyCode": "USD", "languageCode": "en-US" },
+      "reportingTimeZone": "America/Los_Angeles"
+    }
+  },
+  {
+    "row": {
+      "dimensionValues": {
+        "DATE": { "value": "20261027" },
+        "APP": { "value": "ca-app-pub-1~111", "displayLabel": "Puzzle Quest" }
+      },
+      "metricValues": {
+        "ESTIMATED_EARNINGS": { "microsValue": "12345678" },
+        "IMPRESSIONS": { "integerValue": "4000" },
+        "CLICKS": { "integerValue": "40" },
+        "IMPRESSION_CTR": { "doubleValue": 0.01 },
+        "IMPRESSION_RPM": { "microsValue": "3086419" }
+      }
+    }
+  },
+  {
+    "row": {
+      "dimensionValues": {
+        "DATE": { "value": "20261028" },
+        "APP": { "value": "ca-app-pub-1~111", "displayLabel": "Puzzle Quest" }
+      },
+      "metricValues": {
+        "ESTIMATED_EARNINGS": { "microsValue": "7654322" },
+        "IMPRESSIONS": { "integerValue": "6000" },
+        "CLICKS": { "integerValue": "30" },
+        "IMPRESSION_CTR": { "doubleValue": 0.005 },
+        "IMPRESSION_RPM": { "microsValue": "1275720" }
+      }
+    }
+  },
+  {
+    "footer": {
+      "matchingRowCount": "2",
+      "warnings": [{ "type": "DATA_DELAYED", "description": "Some data is delayed." }]
+    }
+  }
+]

@@ -1,0 +1,60 @@
+{
+  "name": "admob-mcp",
+  "version": "0.1.0",
+  "description": "Read-only MCP server for Google AdMob: reports, inventory and revenue analytics for AI agents.",
+  "license": "MIT",
+  "author": "Oleksandr Trykashnyi",
+  "type": "module",
+  "bin": {
+    "admob-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.map",
+    "docs",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "admob",
+    "google-admob",
+    "ads",
+    "monetization",
+    "claude"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "tsc -p tsconfig.build.json --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.4.0",
+    "google-auth-library": "^11.3.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.4",
+    "@types/node": "^22.20.5",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.12"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/oleksandrtry/admob-mcp.git"
+  },
+  "homepage": "https://github.com/oleksandrtry/admob-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/oleksandrtry/admob-mcp/issues"
+  }
+}
