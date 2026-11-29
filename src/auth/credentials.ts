@@ -91,7 +91,7 @@ export async function resolveAuth(options: ResolveAuthOptions): Promise<Resolved
     if (!env.clientId || !env.clientSecret || !env.refreshToken) {
       throw new AdMobError(
         "Incomplete credentials in environment variables.",
-        "Set all three of ADMOB_CLIENT_ID, ADMOB_CLIENT_SECRET and ADMOB_REFRESH_TOKEN, or unset them to use `npx admob-mcp auth`.",
+        "Set all three of ADMOB_CLIENT_ID, ADMOB_CLIENT_SECRET and ADMOB_REFRESH_TOKEN, or unset them to use `admob-mcp auth`.",
       );
     }
     return {
@@ -107,7 +107,7 @@ export async function resolveAuth(options: ResolveAuthOptions): Promise<Resolved
   } catch (err) {
     throw new AdMobError(
       `Could not read ${credentialsFile}: ${err instanceof Error ? err.message : String(err)}`,
-      "Run `npx admob-mcp auth` to recreate it.",
+      "Run `admob-mcp auth` to recreate it.",
     );
   }
   if (stored) {
@@ -123,7 +123,7 @@ export async function resolveAuth(options: ResolveAuthOptions): Promise<Resolved
 
   throw new AdMobError(
     "No AdMob credentials found.",
-    "Run `npx admob-mcp auth --client-secret ./client_secret.json` in a terminal (see docs/setup-google-cloud.md for creating the OAuth client).",
+    "Run `admob-mcp auth --client-secret ./client_secret.json` in a terminal (see docs/setup-google-cloud.md for creating the OAuth client).",
   );
 }
 

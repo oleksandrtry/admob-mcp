@@ -53,10 +53,16 @@ Click **Publish app** and confirm.
 
 ## 5. Sign in
 
-Run this with the path to the downloaded JSON:
+If you installed `admob-mcp` globally (`npm install -g github:oleksandrtry/admob-mcp` or `npm link`), run:
 
 ```bash
-npx -y admob-mcp auth --client-secret ~/.config/admob-mcp/client_secret.json
+admob-mcp auth --client-secret ~/.config/admob-mcp/client_secret.json
+```
+
+Or from a cloned repository (`node dist/index.js` instead of `admob-mcp`):
+
+```bash
+node dist/index.js auth --client-secret ~/.config/admob-mcp/client_secret.json
 ```
 
 Your browser opens, and then:
@@ -69,7 +75,8 @@ The refresh token is saved to `~/.config/admob-mcp/credentials.json` (on Windows
 ## 6. Verify
 
 ```bash
-npx -y admob-mcp doctor
+admob-mcp doctor
+# or, from a local clone: node dist/index.js doctor
 ```
 
 You should see ✔ lines for credentials, the access token, your AdMob account(s) and yesterday's earnings. The command ends by printing the `claude mcp add` line to connect the server.
@@ -110,5 +117,5 @@ admob-mcp uses ADC when no environment variables and no `credentials.json` are f
 
 ## Revoking access
 
-- Run `npx admob-mcp logout` to delete the saved token.
+- Run `admob-mcp logout` (or `node dist/index.js logout` from a local clone) to delete the saved token.
 - Remove the app at <https://myaccount.google.com/permissions> to revoke it on Google's side.

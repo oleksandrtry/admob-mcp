@@ -1,12 +1,12 @@
 # Troubleshooting
 
-Run `npx -y admob-mcp doctor` first. It checks every step and prints the exact error.
+Run `admob-mcp doctor` first (or `node dist/index.js doctor` from a local clone). It checks every step and prints the exact error.
 
 ## "No AdMob credentials found"
 
 You haven't signed in yet, or the server runs with a different `ADMOB_CONFIG_DIR` or `HOME` than your terminal. To fix it:
 
-1. Run `npx -y admob-mcp auth --client-secret ./client_secret.json` (see [setup-google-cloud.md](setup-google-cloud.md)).
+1. Run `admob-mcp auth --client-secret ./client_secret.json` (see [setup-google-cloud.md](setup-google-cloud.md)).
 2. If your MCP client runs the server under another user or with a custom environment, set `ADMOB_CONFIG_DIR` in the server config to the folder that holds `credentials.json`.
 
 ## "Google rejected the saved credentials (invalid_grant)"
@@ -18,7 +18,7 @@ The refresh token expired or was revoked. Common causes:
 - **The token was unused for 6 months.**
 - **There are more than 100 refresh tokens for the same client and user.** The oldest one gets revoked.
 
-Run `npx -y admob-mcp auth` again in every case. It reuses the saved client, so you don't need the JSON file again.
+Run `admob-mcp auth` again in every case. It reuses the saved client, so you don't need the JSON file again.
 
 ## "Google did not return a refresh token"
 
@@ -62,8 +62,8 @@ You hit an AdMob API quota limit. The limits are per Cloud project, about 900 re
 
 - Run `claude mcp list` to see whether it is connected.
 - Run `claude mcp get admob` to see its configuration.
-- Check that `npx -y admob-mcp --version` works in the same shell.
-- With `nvm` or other per-shell Node setups, use an absolute path to `npx` or `node` in the config.
+- Check that `admob-mcp --version` (or `node /absolute/path/to/admob-mcp/dist/index.js --version`) works in the same shell.
+- With `nvm` or other per-shell Node setups, use an absolute path to `admob-mcp` or `node` in the config.
 
 ## Logs
 

@@ -44,7 +44,7 @@ export async function readStoredCredentials(path: string): Promise<StoredCredent
   const parsed = JSON.parse(raw) as Partial<StoredCredentials>;
   if (!parsed.client_id || !parsed.client_secret || !parsed.refresh_token) {
     throw new Error(
-      `${path} is missing client_id, client_secret or refresh_token. Run \`npx admob-mcp auth\` again.`,
+      `${path} is missing client_id, client_secret or refresh_token. Run \`admob-mcp auth\` again.`,
     );
   }
   return {

@@ -20,7 +20,7 @@ export function resolveAccount(
   if (accounts.length === 0) {
     throw new AdMobError(
       "The signed-in Google user has no AdMob accounts.",
-      "Sign in with the Google account that owns your AdMob account (`npx admob-mcp auth`).",
+      "Sign in with the Google account that owns your AdMob account (`admob-mcp auth`).",
     );
   }
 

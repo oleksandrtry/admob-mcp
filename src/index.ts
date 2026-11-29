@@ -85,7 +85,7 @@ async function auth(argv: string[]): Promise<void> {
   if (!client) {
     out("No OAuth client found. Create a Desktop OAuth client in Google Cloud and pass its JSON:");
     out("");
-    out("  npx admob-mcp auth --client-secret ./client_secret.json");
+    out("  admob-mcp auth --client-secret ./client_secret.json");
     out("");
     out(
       "Step-by-step guide: https://github.com/oleksandrtry/admob-mcp/blob/main/docs/setup-google-cloud.md",
@@ -98,13 +98,15 @@ async function auth(argv: string[]): Promise<void> {
   await writeStoredCredentials(file, creds);
   out(`✔ Saved credentials to ${file} (readable only by you).`);
   out("");
-  out("Next: run `npx admob-mcp doctor` to verify access.");
+  out("Next: run `admob-mcp doctor` to verify access.");
 }
 
-/** How MCP clients should launch this server: via npx when installed from npm, else this file. */
+/** How MCP clients should launch this server: via GitHub npx if run via npx, else this file. */
 function launchCommand(): string {
   const entry = process.argv[1] ? realpathSync(process.argv[1]) : "";
-  if (!entry || entry.includes(`${sep}_npx${sep}`)) return "npx -y admob-mcp";
+  if (!entry || entry.includes(`${sep}_npx${sep}`)) {
+    return "npx -y github:oleksandrtry/admob-mcp";
+  }
   return `node ${/\s/.test(entry) ? `"${entry}"` : entry}`;
 }
 

@@ -25,28 +25,78 @@ A **read-only** [Model Context Protocol](https://modelcontextprotocol.io) server
 
 ## Quick start
 
-**1. Create a Google OAuth client (once, ~10 min).** Follow **[docs/setup-google-cloud.md](docs/setup-google-cloud.md)**: create a project, enable the AdMob API, publish the consent screen, then create a *Desktop app* client and download its JSON.
+### Set up with an AI agent
 
-**2. Sign in:**
+Copy this prompt and paste it into any AI coding agent (Claude Code, Cursor, Antigravity, VS Code Copilot, Codex, etc.) to have it guide you through installation, Google Cloud OAuth setup, verification, and client configuration:
 
-```bash
-npx -y admob-mcp auth --client-secret ./client_secret.json
-npx -y admob-mcp doctor
+```text
+Help me set up and connect the `admob-mcp` read-only Google AdMob MCP server on my machine.
+
+Repo: https://github.com/oleksandrtry/admob-mcp
+Docs: docs/setup-google-cloud.md and docs/troubleshooting.md
+
+Follow these steps and check my environment before asking me to do anything manual:
+1. Check Node.js (`node -v`, requires >= 20). Install `admob-mcp` from GitHub if not already installed:
+   - If we are inside a local clone of `admob-mcp`, run `npm install && npm run build` (optionally `npm link`) and use `node <ABS_PATH>/dist/index.js`.
+   - Otherwise, install globally from GitHub (`npm install -g github:oleksandrtry/admob-mcp`) so `admob-mcp` is available on PATH, or clone the repo into a folder and build it.
+2. Run `<cmd> doctor` first to see if valid AdMob credentials already exist.
+3. If not authenticated yet, never ask me to paste secrets or JSON files into chat. Instead:
+   - On macOS/Linux/WSL with a local clone, offer to run `./scripts/setup-google-cloud.sh`, OR walk me step-by-step through `docs/setup-google-cloud.md`:
+     a) Create/select a Google Cloud project and enable `admob.googleapis.com`.
+     b) Configure OAuth consent screen (External), add read-only scopes `https://www.googleapis.com/auth/admob.readonly` and `https://www.googleapis.com/auth/admob.report`, and click **Publish app** ("In production") so the refresh token does not expire after 7 days.
+     c) Create a **Desktop app** OAuth client and download the JSON (for example to `~/.config/admob-mcp/client_secret.json`).
+   - Then run `<cmd> auth --client-secret <path-to-client_secret.json>` and tell me when to complete sign-in in the browser (note: for an unverified personal app, click Advanced -> Go to app (unsafe) and tick both AdMob scopes).
+4. Run `<cmd> doctor` to confirm credentials, access token, and AdMob account ID(s).
+5. Configure the MCP server in the MCP client I am currently using (or ask which client I want if unclear), using `admob-mcp` (if installed globally) or `node <ABS_PATH>/dist/index.js` (if built from a clone), and setting `ADMOB_ACCOUNT_ID` if `doctor` lists multiple accounts.
+6. Tell me when to reload/restart the client and offer to test the connection with `list_accounts` or `get_earnings_summary`.
 ```
 
+### Manual setup
+
+**1. Install from GitHub.** Needs Node.js ≥ 20.
+
+Either install globally from GitHub:
+
+```bash
+npm install -g github:oleksandrtry/admob-mcp
+```
+
+Or clone the repo and build locally (this also gives you the interactive setup wizard):
+
+```bash
+git clone https://github.com/oleksandrtry/admob-mcp.git
+cd admob-mcp
+npm install && npm run build
+# Optional: make `admob-mcp` available globally
+npm link
+```
+
+**2. Create a Google OAuth client and sign in (once, ~10 min).**
+- **Guided script (macOS / Linux / WSL):** run `./scripts/setup-google-cloud.sh` from a cloned repo — it walks you through Google Cloud, runs `auth` and `doctor`, and can register the server in Claude Code.
+- **Or manually:** follow **[docs/setup-google-cloud.md](docs/setup-google-cloud.md)** (create a project, enable the AdMob API, publish the consent screen, download a *Desktop app* OAuth JSON), then run:
+
+```bash
+admob-mcp auth --client-secret ./client_secret.json
+admob-mcp doctor
+```
+
+*(Without global install/`npm link`, use `node dist/index.js` instead of `admob-mcp`.)*
+
 **3. Connect your client.**
+
+> The examples below assume `admob-mcp` is installed globally (`npm install -g github:oleksandrtry/admob-mcp` or `npm link`). If you built from a clone without linking, use `"command": "node", "args": ["/absolute/path/to/admob-mcp/dist/index.js"]` (or `node /absolute/path/to/admob-mcp/dist/index.js` in `claude mcp add`). With `nvm`, prefer the absolute path to `admob-mcp` or `node`.
 
 <details open>
 <summary><b>Claude Code</b></summary>
 
 ```bash
-claude mcp add admob --scope user -- npx -y admob-mcp
+claude mcp add admob --scope user -- admob-mcp
 ```
 
 With several AdMob accounts, set a default:
 
 ```bash
-claude mcp add admob --scope user --env ADMOB_ACCOUNT_ID=pub-1234567890123456 -- npx -y admob-mcp
+claude mcp add admob --scope user --env ADMOB_ACCOUNT_ID=pub-1234567890123456 -- admob-mcp
 ```
 
 </details>
@@ -60,8 +110,7 @@ Add this to `claude_desktop_config.json` (Settings → Developer → Edit Config
 {
   "mcpServers": {
     "admob": {
-      "command": "npx",
-      "args": ["-y", "admob-mcp"]
+      "command": "admob-mcp"
     }
   }
 }
@@ -77,7 +126,7 @@ Add this to `~/.cursor/mcp.json`:
 ```json
 {
   "mcpServers": {
-    "admob": { "command": "npx", "args": ["-y", "admob-mcp"] }
+    "admob": { "command": "admob-mcp" }
   }
 }
 ```
@@ -92,7 +141,7 @@ Add this to `.vscode/mcp.json`, or run *MCP: Add Server*:
 ```json
 {
   "servers": {
-    "admob": { "type": "stdio", "command": "npx", "args": ["-y", "admob-mcp"] }
+    "admob": { "type": "stdio", "command": "admob-mcp" }
   }
 }
 ```
@@ -102,7 +151,7 @@ Add this to `.vscode/mcp.json`, or run *MCP: Add Server*:
 <details>
 <summary><b>Other clients</b></summary>
 
-Any stdio MCP client works. The command is `npx -y admob-mcp`, with optional environment variables from the [configuration](#configuration) table.
+Any stdio MCP client works. Run `admob-mcp` (or `node /absolute/path/to/admob-mcp/dist/index.js`), with optional environment variables from the [configuration](#configuration) table.
 
 </details>
 

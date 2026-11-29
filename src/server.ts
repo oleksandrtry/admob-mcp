@@ -11,7 +11,7 @@ const INSTRUCTIONS = `Read-only access to Google AdMob.
 - Use run_network_report / run_mediation_report / run_campaign_report for custom breakdowns.
 - Money values are already converted from micros to the account currency. Ratios (CTR, match rate) are fractions shown as %.
 - Dates are in the account's reporting time zone; last_N_days presets exclude today. The last 1-2 days may still be updating.
-- If a call fails with an authentication error, tell the user to run \`npx admob-mcp auth\` in a terminal.`;
+- If a call fails with an authentication error, tell the user to run \`admob-mcp auth\` in a terminal.`;
 
 export function createServer(service: AdMobService): McpServer {
   const server = new McpServer(
